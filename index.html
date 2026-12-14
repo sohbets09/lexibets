@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tk" data-theme="dark" data-accent="violet">
+
+<head>
+  <!-- ============================================================
+       META — Mobil öncelikli, PWA uyumlu
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5, user-scalable=yes" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Tema rengi (iOS + Android address bar) — yeni paletle uyumlu -->
+  <meta name="theme-color" content="#070a16" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f6ff" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+
+  <!-- SEO -->
+  <meta name="description" content="Dil öwreniş platformasy — A1–C2 synaglar, söz kartlary, elipbiý, statistika." />
+  <meta name="keywords" content="dil, iňlis dili, synag, a1, a2, b1, b2, c1, c2, flashcards, alphabet" />
+  <meta name="author" content="Dil Platformasy" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Mobil -->
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Dil Platformasy" />
+  <meta name="application-name" content="Dil Platformasy" />
+  <meta name="msapplication-TileColor" content="#8b5cf6" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dil Platformasy — Öwren & Synag" />
+  <meta property="og:description" content="A1–C2 iňlis dili synaglary, söz kartlary, elipbiý we statistika." />
+  <meta property="og:locale" content="tk_TM" />
+
+  <!-- Title -->
+  <title>Dil Platformasy — Öwren &amp; Synag</title>
+
+  <!-- Favicon (SVG emoji) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>" />
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>" />
+
+  <!-- Inter font (app.css v5.0 kullanıyor) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+
+  <!-- CSS preload (ilk render hızı için) -->
+  <link rel="preload" href="css/app.css" as="style" />
+  <link rel="preload" href="css/anim.css" as="style" />
+
+  <!-- ============================================================
+       CSS — Sıra önemli
+       1. app.css   → tüm stiller (tema + layout + bileşenler + mobil)
+       2. anim.css  → animasyonlar
+       3. newyear   → yılbaşı konsepti (opsiyonel — dosya yoksa 404 verir)
+       ============================================================ -->
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/anim.css" />
+  <link rel="stylesheet" href="new-year/newyear.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+       JS hazır olana kadar görünür, app yüklenince silinir
+       ============================================================ -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-content">
+      <div class="boot-logo" aria-hidden="true">🌐</div>
+      <h1 class="boot-title">LexiBetsy</h1>
+      <div class="boot-spinner" aria-hidden="true"></div>
+      <p class="boot-text">Ýüklenýär...</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ANA UYGULAMA KÖKÜ
+       JS şunları içine render eder:
+         • <header class="app-header">  → logo + tema butonu
+         • <main class="app-main">      → aktif sayfa
+         • <nav class="app-nav">        → 5 sekme (home/learn/cards/stats/settings)
+       ============================================================ -->
+  <div id="app" class="app-root" role="main"></div>
+
+  <!-- ============================================================
+       TOAST (bildirimler — alt nav üstünde)
+       ============================================================ -->
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============================================================
+       MODAL (onay kutusu)
+       ============================================================ -->
+  <div id="modal-root" class="modal-root" role="dialog" aria-modal="true"></div>
+
+  <!-- ============================================================
+       NOSCRIPT — JS kapalıysa göster
+       ============================================================ -->
+  <noscript>
+    <div class="noscript-warning">
+      <h2>⚠️ JavaScript zerur</h2>
+      <p>Bu sahypany ulanmak üçin JavaScript'i açmaly.</p>
+    </div>
+  </noscript>
+
+  <!-- ============================================================
+       SCRIPTS — Sıra ÖNEMLİ
+       1. lang-registry.js → dil kayıt sistemi
+       2. languages.js     → dil listesi (config dosyalarını yükler)
+       3. quiz-data.js     → quiz verilerini dinamik yükler
+       4. ui-lang.js       → UI çevirileri
+       5. app.js           → router + tüm sayfalar + init
+       6. newyear.js       → yılbaşı efekti (opsiyonel)
+       ============================================================ -->
+
+  <!-- 1) Dil kayıt sistemi -->
+  <script src="js/lang-registry.js"></script>
+
+  <!-- 2) Dil listesi (config dosyalarını yükler) -->
+  <script src="data/languages.js"></script>
+
+  <!-- 3) QuizData yükleyici -->
+  <script src="js/quiz-data.js"></script>
+
+  <!-- 4) UI çevirileri -->
+  <script src="data/ui-lang.js"></script>
+
+  <!-- 5) Ana uygulama -->
+  <script src="js/app.js"></script>
+
+  <!-- 6) Yılbaşı efekti (opsiyonel) -->
+  <script src="new-year/newyear.js"></script>
+  <script src="js/content-registry.js"></script>
+  <script src="data/english/vocabulary.js"></script>
+  <script src="data/russian/vocabulary.js"></script>
+  <script src="data/german/vocabulary.js"></script>
+  <script src="js/quiz-data.js"></script>
+
+  <!-- ============================================================
+       INLINE — boot ekranını gizle (app.js yüklendikten sonra)
+       app.js hazır olduğunda 'app:ready' eventi dispatch eder
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Boot screen gizleme
+      function hideBoot() {
+        var boot = document.getElementById('boot-screen');
+        if (!boot) return;
+        boot.classList.add('is-hidden');
+        setTimeout(function () {
+          if (boot.parentNode) boot.parentNode.removeChild(boot);
+        }, 600);
+      }
+
+      // 3 saniye içinde app:ready gelmezse yine de gizle (güvenlik)
+      var fallback = setTimeout(hideBoot, 3000);
+
+      window.addEventListener('app:ready', function () {
+        clearTimeout(fallback);
+        hideBoot();
+      });
+
+      // Hash yoksa /home'a yönlendir
+      if (!location.hash || location.hash === '#' || location.hash === '#/') {
+        location.replace('#/home');
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

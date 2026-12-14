@@ -1,0 +1,543 @@
+/* =========================================================
+   mobile.css — Responsive & Safe-Area Refinements
+   ========================================================= */
+
+/* ============================================================
+   1) SAFE AREA (iPhone notch / Dynamic Island / home indicator)
+   ============================================================ */
+:root {
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left, 0px);
+  --safe-right:  env(safe-area-inset-right, 0px);
+}
+
+/* iOS cihazlar için sticky başlık güvenli alanı */
+@supports (padding: env(safe-area-inset-top)) {
+  .app-header-inner {
+    padding-top: var(--safe-top);
+  }
+  .app-header {
+    padding-top: var(--safe-top);
+    height: calc(var(--header-h) + var(--safe-top));
+  }
+  .app-bottom {
+    height: calc(var(--bottom-h) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    padding-left: max(var(--s-2), var(--safe-left));
+    padding-right: max(var(--s-2), var(--safe-right));
+  }
+  .app-main {
+    padding-bottom: calc(var(--bottom-h) + var(--safe-bottom) + var(--s-8));
+    padding-left: max(var(--s-4), var(--safe-left));
+    padding-right: max(var(--s-4), var(--safe-right));
+  }
+  .toast-root {
+    bottom: calc(var(--bottom-h) + var(--safe-bottom) + var(--s-3));
+  }
+}
+
+/* ============================================================
+   2) TOUCH OPTIMIZATION
+   ============================================================ */
+@media (hover: none) {
+  /* Mobilde hover efektleri kapalı — tıklama ile çalışsın */
+  .hover-lift:hover,
+  .tilt:hover { transform: none }
+
+  .option:hover:not(:disabled) {
+    border-color: var(--border-subtle);
+    background: var(--bg-input);
+    transform: none;
+  }
+  .option:hover:not(:disabled) .option-letter {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border-color: var(--border-default);
+  }
+
+  /* Dokunulabilir alanları büyüt */
+  .btn,
+  .icon-btn,
+  .option,
+  .bottom-link,
+  .action-card,
+  .lang-card,
+  .level-card {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Basılı tutma animasyonu */
+  .btn:active:not(:disabled),
+  .icon-btn:active,
+  .option:active:not(:disabled),
+  .action-card:active,
+  .lang-card:active:not(.is-disabled),
+  .level-card:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+}
+
+/* ============================================================
+   3) SMALL PHONES (≤ 380px — iPhone SE, older Androids)
+   ============================================================ */
+@media (max-width: 380px) {
+  :root {
+    --header-h: 56px;
+    --bottom-h: 64px;
+  }
+
+  body { font-size: 14px }
+
+  .app-header-inner { padding: 0 var(--s-3); gap: var(--s-2) }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    border-radius: 10px;
+  }
+  .brand-title { font-size: 13px }
+  .brand-subtitle { display: none }
+
+  .lang-select {
+    font-size: 12px;
+    padding: 6px 26px 6px 11px;
+    background-position: right 8px center;
+    max-width: 100px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .icon-btn svg { width: 18px; height: 18px }
+
+  .app-main {
+    padding: var(--s-4) var(--s-3) calc(var(--bottom-h) + var(--s-6));
+  }
+
+  /* Hero */
+  .hero { padding: var(--s-5) 0 var(--s-4) }
+  .hero-badge { font-size: 10px; padding: 5px 11px }
+  .hero-title { font-size: 26px }
+  .hero-sub { font-size: 13px }
+
+  /* Section */
+  .section-head { margin: var(--s-5) 0 var(--s-3) }
+  .section-title { font-size: 16px }
+
+  /* Page head */
+  .page-title { font-size: 22px }
+  .page-sub { font-size: 13px }
+  .btn-back { width: 36px; height: 36px; font-size: 16px }
+
+  /* Status */
+  .status-grid { gap: var(--s-2) }
+  .status-card { padding: var(--s-3); gap: var(--s-2) }
+  .status-icon { font-size: 20px }
+  .status-value { font-size: 17px }
+  .status-label { font-size: 9px }
+
+  /* Lang/action cards */
+  .lang-grid { gap: var(--s-3) }
+  .lang-card { padding: var(--s-4); gap: var(--s-3) }
+  .lang-emoji { font-size: 28px }
+  .lang-info b { font-size: 14px }
+  .lang-info small { font-size: 11px }
+
+  .action-grid { gap: var(--s-3) }
+  .action-card { padding: var(--s-4) }
+  .action-emoji { font-size: 26px }
+  .action-card b { font-size: 14px }
+  .action-card small { font-size: 11px }
+
+  /* Levels */
+  .level-grid { grid-template-columns: 1fr 1fr; gap: var(--s-2) }
+  .level-card { padding: var(--s-4); gap: var(--s-2) }
+  .level-code { font-size: 18px }
+  .level-desc { font-size: 12px }
+
+  /* Quiz */
+  .quiz-wrap { padding: var(--s-4); gap: var(--s-4); border-radius: var(--r-lg) }
+  .quiz-question { font-size: 17px }
+  .quiz-counter { font-size: 11px; padding: 5px 10px }
+  .quiz-badge { font-size: 9px; padding: 3px 8px }
+  .option { padding: var(--s-3); gap: var(--s-2); font-size: 14px }
+  .option-letter { width: 26px; height: 26px; font-size: 12px }
+  .quiz-next { min-width: 100px; padding: 10px 18px }
+
+  /* Result */
+  .result-emoji { font-size: 48px }
+  .result-title { font-size: 22px }
+  .result-circle { width: 130px; height: 130px }
+  .result-pct { font-size: 28px }
+  .rs-card { padding: var(--s-3) var(--s-4); min-width: 80px }
+  .rs-value { font-size: 20px }
+  .result-actions { flex-direction: column; width: 100% }
+  .result-actions .btn { width: 100% }
+
+  /* Flashcard */
+  .flash-card { aspect-ratio: 1 / 1; max-width: 100% }
+  .fc-face { padding: var(--s-6) var(--s-4); border-radius: var(--r-xl) }
+  .fc-word { font-size: 26px }
+  .fc-translation { font-size: 24px }
+  .fc-hint { font-size: 9px }
+  .card-actions { flex-direction: column }
+  .card-actions .btn { width: 100% }
+
+  /* Stats */
+  .stat-tile { padding: var(--s-3) }
+  .stat-tile b { font-size: 20px }
+  .stat-tile small { font-size: 9px }
+  .panel { padding: var(--s-4) }
+  .panel-head h3 { font-size: 15px }
+  .ls-row { grid-template-columns: 34px 1fr 44px }
+  .ls-code { font-size: 11px }
+  .ls-pct { font-size: 11px }
+  .history-row { padding: var(--s-2) var(--s-3) }
+  .hist-date { font-size: 11px }
+
+  /* Settings */
+  .setting-row { flex-direction: column; align-items: stretch; gap: var(--s-3) }
+  .segmented, .lang-select#settings-lang { align-self: flex-start }
+  .accent-swatches { justify-content: flex-start }
+  .swatch { width: 28px; height: 28px }
+
+  /* Mistake */
+  .mistake-card { padding: var(--s-3) var(--s-4) }
+  .mistake-q { font-size: 14px }
+  .ma { font-size: 12px }
+
+  /* Toast */
+  .toast { font-size: 13px; padding: 10px 16px }
+
+  /* Modal */
+  .modal-dialog { padding: var(--s-5) }
+  .modal-title { font-size: 16px }
+  .modal-actions { flex-direction: column-reverse; gap: var(--s-2) }
+  .modal-actions .btn { width: 100% }
+
+  /* Bottom nav */
+  .bottom-icon { font-size: 19px }
+  .bottom-label { font-size: 9px }
+  .bottom-link { gap: 2px; padding: 6px 2px }
+  .bottom-link.is-active::before { width: 24px }
+}
+
+/* ============================================================
+   4) MEDIUM PHONES (381px – 540px)
+   ============================================================ */
+@media (min-width: 381px) and (max-width: 540px) {
+  .app-main { padding: var(--s-5) var(--s-4) calc(var(--bottom-h) + var(--s-8)) }
+
+  .hero-title { font-size: 28px }
+  .page-title { font-size: 24px }
+
+  .level-grid { grid-template-columns: repeat(2, 1fr) }
+  .flash-card { aspect-ratio: 5 / 4 }
+  .fc-word { font-size: 30px }
+  .fc-translation { font-size: 26px }
+}
+
+/* ============================================================
+   5) TABLET (541px – 900px)
+   ============================================================ */
+@media (min-width: 541px) and (max-width: 900px) {
+  :root { --max-w: 100% }
+
+  .app-main {
+    padding: var(--s-6) var(--s-5) calc(var(--bottom-h) + var(--s-8));
+    max-width: 100%;
+  }
+
+  .status-grid { grid-template-columns: repeat(3, 1fr) }
+
+  .level-grid { grid-template-columns: repeat(3, 1fr) }
+
+  .lang-grid { grid-template-columns: repeat(2, 1fr) }
+  .action-grid { grid-template-columns: repeat(3, 1fr) }
+
+  .flash-card { max-width: 560px }
+  .card-actions { max-width: 560px }
+
+  .stats-summary { grid-template-columns: repeat(4, 1fr) }
+
+  .hero-title { font-size: 38px }
+
+  .quiz-wrap { padding: var(--s-6) }
+  .quiz-question { font-size: 22px }
+  .option { font-size: 16px; padding: var(--s-4) var(--s-5) }
+
+  /* Tablet'te bottom nav biraz farklı — orta hizalama */
+  .bottom-link { max-width: 100px }
+}
+
+/* ============================================================
+   6) LANDSCAPE PHONE (yatay tutulan telefon)
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-h: 52px;
+    --bottom-h: 56px;
+  }
+
+  .app-header { position: static }
+
+  .app-main {
+    padding: var(--s-3) var(--s-4) calc(var(--bottom-h) + var(--s-4));
+  }
+
+  .hero { padding: var(--s-3) 0 }
+  .hero-title { font-size: 24px }
+  .hero-sub { font-size: 13px }
+  .hero-badge { margin-bottom: var(--s-2) }
+
+  .status-grid { margin-bottom: var(--s-4) }
+
+  .bottom-icon { font-size: 17px }
+  .bottom-label { font-size: 9px }
+  .bottom-link { padding: 4px }
+
+  .quiz-wrap { gap: var(--s-3); padding: var(--s-4) }
+  .quiz-question { font-size: 17px }
+  .option { padding: var(--s-3) }
+
+  .flash-card { aspect-ratio: 16 / 9; max-width: 480px }
+  .fc-word { font-size: 26px }
+  .fc-translation { font-size: 22px }
+
+  /* Modal'ı yatayda sıkıştırma */
+  .modal-overlay { padding: var(--s-3) }
+  .modal-dialog { max-width: 480px; padding: var(--s-4) }
+  .modal-actions { flex-direction: row }
+}
+
+/* ============================================================
+   7) VERY SMALL HEIGHT (küçük yatay ekran)
+   ============================================================ */
+@media (max-height: 400px) {
+  .hero { padding: var(--s-2) 0 }
+  .hero-title { font-size: 20px }
+  .hero-badge { display: none }
+  .hero-sub { font-size: 12px }
+}
+
+/* ============================================================
+   8) BOTTOM NAV — küçük ekranda 5 öğe sıkışmasın
+   ============================================================ */
+@media (max-width: 360px) {
+  .bottom-label {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .bottom-icon { font-size: 18px }
+  .bottom-link { padding: 5px 1px }
+}
+
+/* ============================================================
+   9) DOKUNMATİK CİHAZDA SCROLL İYİLEŞTİRME
+   ============================================================ */
+@media (pointer: coarse) {
+  /* Momentum scroll */
+  body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Select'ler daha kolay açılsın */
+  .lang-select,
+  select {
+    min-height: 40px;
+    font-size: 15px; /* iOS Safari otomatik zoom'u engeller */
+  }
+
+  /* Input */
+  input, textarea, select {
+    font-size: 16px !important; /* iOS zoom fix */
+  }
+
+  /* Modal ve toast'a daha büyük dokunma alanı */
+  .btn, .icon-btn { min-height: 40px }
+}
+
+/* ============================================================
+   10) RETINA / YÜKSEK DPI EKRAN
+   ============================================================ */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .app-header,
+  .app-bottom {
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+}
+
+/* ============================================================
+   11) KATLANABİLİR TELEFON (foldables — Galaxy Fold vb.)
+   ============================================================ */
+@media (max-width: 280px) {
+  .app-main { padding: var(--s-3) var(--s-2) calc(var(--bottom-h) + var(--s-4)) }
+  .hero-title { font-size: 22px }
+  .status-card { padding: var(--s-2) }
+  .level-grid { grid-template-columns: 1fr }
+  .bottom-label { display: none }
+  .bottom-icon { font-size: 22px }
+}
+
+/* ============================================================
+   12) DARK MODE ADJUSTMENT (mobilde daha derin)
+   ============================================================ */
+@media (max-width: 540px) and (prefers-color-scheme: dark) {
+  [data-theme="dark"] .status-card,
+  [data-theme="dark"] .lang-card,
+  [data-theme="dark"] .action-card,
+  [data-theme="dark"] .level-card,
+  [data-theme="dark"] .panel,
+  [data-theme="dark"] .quiz-wrap {
+    background: var(--bg-elevated);
+    border-color: var(--border-subtle);
+  }
+
+  /* Header/bottom nav arka planı daha katı olsun (bulanıklık zayıfsa) */
+  [data-theme="dark"] .app-header,
+  [data-theme="dark"] .app-bottom {
+    background: rgba(10, 13, 26, 0.92);
+  }
+}
+
+/* ============================================================
+   13) MOBİL İÇİN ÖZEL DOKUNMA GERİ BİLDİRİMİ
+   ============================================================ */
+@media (hover: none) and (pointer: coarse) {
+  .bottom-link:active .bottom-icon {
+    transform: scale(0.85);
+    transition: transform 0.1s var(--ease-out);
+  }
+
+  /* Primary butona dokunulduğunda hafif parla */
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+}
+
+/* ============================================================
+   14) MOBİL MODAL — alt sayfadan kayarak açılan
+   ============================================================ */
+@media (max-width: 540px) {
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+    padding: var(--s-6) var(--s-5) calc(var(--s-6) + var(--safe-bottom));
+    animation: mobileSheetIn 0.4s var(--ease-spring) both;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+  .modal-actions .btn {
+    width: 100%;
+    padding: 14px;
+  }
+}
+
+@keyframes mobileSheetIn {
+  from { transform: translateY(100%); opacity: 0 }
+  to   { transform: translateY(0);    opacity: 1 }
+}
+
+/* ============================================================
+   15) YATAY SCROLL ENGELLEME (kartlar vs.)
+   ============================================================ */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Flex/grid çocukları taşmasın */
+.lang-card,
+.action-card,
+.level-card,
+.status-card,
+.quiz-wrap,
+.panel {
+  min-width: 0;
+}
+
+/* Uzun kelimeler kartları taşırmasın */
+.fc-word,
+.fc-translation,
+.quiz-question,
+.mistake-q,
+.option-text,
+.status-value {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ============================================================
+   16) MOBİL NAV PILL (aktif indikator küçük ekranda)
+   ============================================================ */
+@media (max-width: 540px) {
+  .bottom-link.is-active {
+    background: var(--accent-soft);
+    border-radius: var(--r-md);
+  }
+  .bottom-link.is-active::before {
+    width: 20px;
+    height: 2px;
+  }
+}
+
+/* ============================================================
+   17) MOBİL TOAST — bottom nav üstünde ortalanmış
+   ============================================================ */
+@media (max-width: 540px) {
+  .toast-root {
+    padding: 0 var(--s-4);
+    max-width: 100%;
+  }
+  .toast {
+    width: 100%;
+    border-radius: var(--r-lg);
+    padding: 12px 16px;
+  }
+}
+
+/* ============================================================
+   18) PRINT — kağıda basılırsa
+   ============================================================ */
+@media print {
+  .app-header,
+  .app-bottom,
+  .toast-root,
+  .modal-root,
+  .bg-orbs,
+  .card-actions,
+  .quiz-next,
+  .result-actions,
+  .mistakes-toolbar {
+    display: none !important;
+  }
+  .app-main {
+    padding: 0;
+    max-width: 100%;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .page-title,
+  .hero-title,
+  .result-title {
+    background: none;
+    -webkit-text-fill-color: #000;
+    color: #000;
+  }
+}
